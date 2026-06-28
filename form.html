@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Age Rater Test</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        #storyInput { width: 300px; height: 100px; display: block; margin-bottom: 10px; }
+        #ratingResult { margin-top: 15px; font-weight: bold; color: blue; }
+    </style>
+</head>
+<body>
+
+    <h2>Story Age Rater</h2>
+    
+    <textarea id="storyInput" placeholder="Enter your story here..."></textarea>
+    <button id="analyzeBtn" onclick="analyzeStory()">Analyze Story</button>
+
+    <div id="ratingResult"></div>
+
+    <script>
+        function analyzeStory() {
+            const story = document.getElementById('storyInput').value;
+            const resultDiv = document.getElementById('ratingResult');
+            
+            if (story.length < 10) {
+                resultDiv.innerText = "Too short to analyze!";
+            } else if (story.length < 50) {
+                resultDiv.innerText = "Suitable for: Ages 3-5";
+            } else {
+                resultDiv.innerText = "Suitable for: Ages 6-10";
+            }
+        }
+    </script>
+
+</body>
+</html>
